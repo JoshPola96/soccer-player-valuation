@@ -16,9 +16,9 @@ This project analyzes and predicts soccer player market values using performance
 ## Key Features
 - **Data Integration**: Combines player stats, club info, and valuation history
 - **Player Segmentation**: K-means clustering identifies 5 distinct player profiles
-- **Market Value Prediction**: XGBoost model predicts values with R²=0.87
+- **Market Value Prediction**: XGBoost, tuned over 324 settings, explains 57% of the variance in market value on the test split (R² = 0.57, mean error about €3.2 million)
 - **Performance Analysis**: Visualizations of key metrics across clusters
-- **Production-Ready**: Includes custom prediction functionality
+- **Custom Predictions**: A function that estimates the value of any player profile you type in
 
 ## Technical Implementation
 ### Data Processing
