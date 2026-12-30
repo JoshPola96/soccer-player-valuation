@@ -1,14 +1,10 @@
 # Soccer Player Valuation Analysis
 
-> **Scope** · Coursework from my Data Science & ML internship at Irohub Infotech (2024–25), published here afterwards. Not maintained since.
+> **Scope** · Coursework from my Data Science & ML internship at Irohub Infotech (2024–25), published here afterwards.
 
 > [!NOTE]
-> **Built 2025. The ecosystem has moved since.**
-> Dependencies here are unpinned, so a clean `pip install` today resolves to
-> versions that did not exist when this was written and pandas 3.0, numpy 2.5, pytest 9 and black 26 have all landed since. Expect install or
-> runtime breakage on a fresh environment. What is on offer is the engineering
-> approach and the decisions behind it, not a guaranteed-green build.
-> Happy to bring it current if that would be useful — just ask.
+> **Built 2025, corrected and re-run in December 2026** with the library versions on Kaggle.
+> The notebook downloads its own data with `kagglehub`, so no path needs changing. [Run it on Kaggle](https://www.kaggle.com/code/joshpeter96/soccer-player-valuation-k-means-and-xgboost) without any setup.
 
 ## Overview
 This project analyzes and predicts soccer player market values using performance statistics, clustering techniques, and machine learning. The system processes player appearances, club data, and valuation history to provide insights into player segmentation and market value prediction.
@@ -16,7 +12,7 @@ This project analyzes and predicts soccer player market values using performance
 ## Key Features
 - **Data Integration**: Combines player stats, club info, and valuation history
 - **Player Segmentation**: K-means clustering identifies 5 distinct player profiles
-- **Market Value Prediction**: XGBoost, tuned over 324 settings, explains 57% of the variance in market value on the test split (R² = 0.57, mean error about €3.2 million)
+- **Market Value Prediction**: XGBoost, tuned over 324 settings, explains 62% of the variance in market value on the test split (R² = 0.62, mean error about €2.7 million, on the dataset as of September 2026)
 - **Performance Analysis**: Visualizations of key metrics across clusters
 - **Custom Predictions**: A function that estimates the value of any player profile you type in
 
@@ -42,7 +38,7 @@ graph TD
 ```
 
 ### Machine Learning
-- XGBoost with GPU acceleration
+- XGBoost with early stopping on a validation split
 - GridSearchCV for hyperparameter tuning
 - Feature importance analysis
 - Custom prediction function
